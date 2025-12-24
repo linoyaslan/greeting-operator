@@ -1,0 +1,7 @@
+apiVersion: greeting.example.com/v1alpha1
+kind: Greeting
+metadata:
+  name: minimal-greeting
+spec:
+  recipientName: "Kubernetes"
+  # message field omitted - will default to "Hello"
