@@ -1,0 +1,8 @@
+apiVersion: greeting.example.com/v1alpha1
+kind: Greeting
+metadata:
+  name: custom-greeting
+  namespace: greeting-operator-system
+spec:
+  recipientName: "Alice"
+  message: "Welcome"

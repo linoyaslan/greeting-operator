@@ -1,0 +1,101 @@
+---
+apiVersion: apiextensions.k8s.io/v1
+kind: CustomResourceDefinition
+metadata:
+  annotations:
+    controller-gen.kubebuilder.io/version: v0.18.0
+  name: greetings.greeting.example.com
+spec:
+  group: greeting.example.com
+  names:
+    kind: Greeting
+    listKind: GreetingList
+    plural: greetings
+    singular: greeting
+  scope: Namespaced
+  versions:
+  - additionalPrinterColumns:
+    - jsonPath: .spec.recipientName
+      name: Recipient
+      type: string
+    - jsonPath: .spec.message
+      name: Message
+      type: string
+    - jsonPath: .status.ready
+      name: Ready
+      type: boolean
+    - jsonPath: .status.configMapName
+      name: ConfigMap
+      type: string
+    - jsonPath: .metadata.creationTimestamp
+      name: Age
+      type: date
+    name: v1alpha1
+    schema:
+      openAPIV3Schema:
+        description: Greeting is the Schema for the greetings API.
+        properties:
+          apiVersion:
+            description: |-
+              APIVersion defines the versioned schema of this representation of an object.
+              Servers should convert recognized schemas to the latest internal value, and
+              may reject unrecognized values.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
+            type: string
+          kind:
+            description: |-
+              Kind is a string value representing the REST resource this object represents.
+              Servers may infer this from the endpoint the client submits requests to.
+              Cannot be updated.
+              In CamelCase.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
+            type: string
+          metadata:
+            type: object
+          spec:
+            description: GreetingSpec defines the desired state of Greeting.
+            properties:
+              message:
+                default: Hello
+                description: |-
+                  Message is the greeting message prefix (optional, defaults to "Hello").
+                  The operator will format the greeting as "{Message}, {RecipientName}!".
+                maxLength: 100
+                type: string
+              recipientName:
+                description: |-
+                  RecipientName is the name of the person or entity to greet (required).
+                  The operator will format the greeting as "{Message}, {RecipientName}!".
+                maxLength: 100
+                minLength: 1
+                type: string
+            required:
+            - recipientName
+            type: object
+          status:
+            description: GreetingStatus defines the observed state of Greeting.
+            properties:
+              configMapName:
+                description: |-
+                  ConfigMapName is the name of the ConfigMap created by the operator.
+                  Format: "{greeting-cr-name}-configmap"
+                type: string
+              lastUpdated:
+                description: |-
+                  LastUpdated is the timestamp when the ConfigMap was last updated.
+                  Formatted as RFC3339 (e.g., "2025-12-24T10:30:00Z").
+                format: date-time
+                type: string
+              ready:
+                description: |-
+                  Ready indicates whether the ConfigMap has been successfully created
+                  and is up-to-date with the spec.
+                  True: ConfigMap exists and matches the desired state.
+                  False: ConfigMap does not exist or is being reconciled.
+                type: boolean
+            type: object
+        type: object
+    served: true
+    storage: true
+    subresources:
+      status: {}
